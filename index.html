@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Crea Tabella</title>
+
+<script>
+
+function generaCampi() {
+
+    let numero = document.getElementById("num_colonne").value;
+    let contenitore = document.getElementById("campi");
+
+    contenitore.innerHTML = "";
+
+    for (let i = 0; i < numero; i++) {
+
+        contenitore.innerHTML += `
+        <div style="margin-bottom:10px;border:1px solid #ccc;padding:10px">
+
+            Nome colonna:
+            <input type="text" name="colonna_nome[]" required>
+
+            Tipo:
+            <select name="colonna_tipo[]" onchange="controllaTipo(this, ${i})">
+                <option value="INT">INT</option>
+                <option value="VARCHAR">VARCHAR</option>
+                <option value="TEXT">TEXT</option>
+                <option value="DATE">DATE</option>
+            </select>
+
+            Lunghezza VARCHAR:
+            <input type="number" name="varchar_len[]" id="varchar_${i}" disabled placeholder="es. 255">
+
+            Chiave primaria:
+            <input type="checkbox" name="primary_key[]" value="${i}">
+
+        </div>
+        `;
+    }
+}
+
+function controllaTipo(select, index) {
+
+    let campo = document.getElementById("varchar_" + index);
+
+    if(select.value === "VARCHAR"){
+        campo.disabled = false;
+    } else {
+        campo.disabled = true;
+        campo.value = "";
+    }
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h2>Creazione Tabella</h2>
+
+<form action="crea_tabella.php" method="POST">
+
+Nome tabella:
+<input type="text" name="nome_tabella" required>
+
+<br><br>
+
+Numero colonne:
+<input type="number" id="num_colonne" min="1">
+
+<button type="button" onclick="generaCampi()">Genera</button>
+
+<br><br>
+
+<div id="campi"></div>
+
+<br>
+
+<input type="submit" value="Crea Tabella">
+
+</form>
+
+</body>
+</html>
